@@ -1,10 +1,6 @@
 import csv
-from select import select
-from unicodedata import digit
-from couriers import load_couriers
 import os
 from dotenv import load_dotenv
-import csv
 import psycopg2
 from products import retrieve_products, update_product_price
 from couriers import print_courier_list
@@ -16,12 +12,12 @@ FIELDNAMES = ['customer_name', 'customer_address', 'customer_phone', 'courier', 
 def print_order_menu():
     print('\n ---------- Order Menu ---------')
     print('|\t\t\t\t|')
-    print('| 1. Print Order Table\t|')
-    print('| 2. Add Order to Table\t|')
-    print("| 3. Update an Order's Status\t|")
-    print("| 4. Update an Order's Details\t|")
+    print('| 1. Print Orders\t\t|')
+    print('| 2. Add New Order \t\t|')
+    print("| 3. Update Order Status\t|")
+    print("| 4. Update Order Details\t|")
     print('| 5. Delete an Order\t\t|')
-    print('| 0. Exit to Main Menu\t\t|')
+    print('| 0. Main Menu\t\t\t|')
     print('| \t\t\t\t|')
     print('--------------------------------')
 
@@ -64,95 +60,6 @@ def export_orders_table_to_csv():
 
 
 
-# delete
-# def read_orders_csv():
-#     try:
-#         with open('Orders.csv', 'r') as file:
-#             reader = csv.DictReader(file, skipinitialspace=True)
-#             if reader.fieldnames:
-#                 reader.fieldnames = [name.strip() for name in reader.fieldnames if name]
-#             return [row for row in reader if any((value or '').strip() for value in row.values())]
-#     except FileNotFoundError:
-#         return []
-#     except Exception as error:
-#         print(f'Error reading Orders.csv: {error}')
-#         return []
-
-# # delete
-# def normalize_order(order, couriers, products):
-#     # Normalize courier: if it's an index, convert to name
-#     try:
-#         courier_index = int(order.get('courier', ''))
-#         if 0 <= courier_index < len(couriers):
-#             order['courier'] = couriers[courier_index]['name']
-#     except (ValueError, TypeError):
-#         pass  # Keep as is if not index
-
-#     # Normalize items: if comma-separated indices, convert to names
-#     items_str = order.get('items', '')
-#     if items_str:
-#         try:
-#             indices = [int(x.strip()) for x in items_str.split(',') if x.strip()]
-#             names = []
-#             for idx in indices:
-#                 if 0 <= idx < len(products):
-#                     names.append(products[idx]['Name'])
-#             if names:
-#                 order['items'] = ', '.join(names)
-#         except (ValueError, TypeError):
-#             pass  # Keep as is
-
-#     return order
-
-# #delete
-# def parse_index_list(raw_input):
-#     try:
-#         return [int(x.strip()) for x in raw_input.split(',') if x.strip()]
-#     except ValueError:
-#         return []
-
-# change
-# def choose_courier():
-#     couriers = load_couriers()
-#     if not couriers:
-#         return "No couriers available, please add a courier first."
-
-#     print('Choose a courier:')
-#     for i, courier in enumerate(couriers):
-#         print(f'{i}: {courier.get("name", "Unnamed courier")} ({courier.get("phone", "")})')
-#     try:
-#         choice = int(input('Enter courier index: ').strip())
-#     except ValueError:
-#         return None
-#     if 0 <= choice < len(couriers):
-#         return couriers[choice]
-#     return None
-
-# # change
-# def parse_index_list(raw_input):
-#     try:
-#         return [int(x.strip()) for x in raw_input.split(',') if x.strip()]
-#     except Exception:
-#         return []
-
-
-
-# delete
-# def load_orders(couriers, products):
-#     return [normalize_order(order, couriers, products) for order in read_orders_csv()]
-
-# keep?
-def save_orders(order_list):
-    if not order_list:
-        return
-    try:
-        with open('Orders.csv', 'w', newline='', encoding='utf-8') as file:
-            writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
-            writer.writeheader()
-            for order in order_list:
-                writer.writerow({key: order.get(key, '') for key in FIELDNAMES})
-    except Exception as error:
-        print(f'Unable to save orders: {error}')
 
 
 def print_status():
@@ -219,7 +126,7 @@ def add_order():
             new_customer_address = input('What is the address of the customer? ')
             new_customer_phone = int(input('What is the phone number of the customer? '))
             retrieve_products()
-            #NEEDS TO BE CHANGED TO WORK WITH STRINGS
+            
             new_order_product = (input("Please select your products using the ID comma seperated: "))
             print_courier_list()
             new_order_courier =  int(input("Please choose your courier using the ID "))
@@ -280,7 +187,6 @@ def delete_order():
 
 
 
-# change
 def order_menu():
     while True:
         print_order_menu()
@@ -327,8 +233,8 @@ def order_menu():
                 except Exception as e:
                     print(f"Invalid Input: {e}")
                     break
-        # elif choice == '4':
-        #     update_order_details(order_list, couriers, products)
+        elif choice == '4':
+            update_order()
         elif choice == '5':
             delete_order()
         else:
@@ -521,3 +427,92 @@ def update_order():
 
     except Exception as e:
         print(f"Error: {e}")
+
+
+#################################
+# Legacy code - not used anymore
+
+
+
+# def read_orders_csv():
+#     try:
+#         with open('Orders.csv', 'r') as file:
+#             reader = csv.DictReader(file, skipinitialspace=True)
+#             if reader.fieldnames:
+#                 reader.fieldnames = [name.strip() for name in reader.fieldnames if name]
+#             return [row for row in reader if any((value or '').strip() for value in row.values())]
+#     except FileNotFoundError:
+#         return []
+#     except Exception as error:
+#         print(f'Error reading Orders.csv: {error}')
+#         return []
+
+# def normalize_order(order, couriers, products):
+#     # Normalize courier: if it's an index, convert to name
+#     try:
+#         courier_index = int(order.get('courier', ''))
+#         if 0 <= courier_index < len(couriers):
+#             order['courier'] = couriers[courier_index]['name']
+#     except (ValueError, TypeError):
+#         pass  # Keep as is if not index
+
+#     # Normalize items: if comma-separated indices, convert to names
+#     items_str = order.get('items', '')
+#     if items_str:
+#         try:
+#             indices = [int(x.strip()) for x in items_str.split(',') if x.strip()]
+#             names = []
+#             for idx in indices:
+#                 if 0 <= idx < len(products):
+#                     names.append(products[idx]['Name'])
+#             if names:
+#                 order['items'] = ', '.join(names)
+#         except (ValueError, TypeError):
+#             pass  # Keep as is
+
+#     return order
+
+# def parse_index_list(raw_input):
+#     try:
+#         return [int(x.strip()) for x in raw_input.split(',') if x.strip()]
+#     except ValueError:
+#         return []
+
+# def choose_courier():
+#     couriers = load_couriers()
+#     if not couriers:
+#         return "No couriers available, please add a courier first."
+
+#     print('Choose a courier:')
+#     for i, courier in enumerate(couriers):
+#         print(f'{i}: {courier.get("name", "Unnamed courier")} ({courier.get("phone", "")})')
+#     try:
+#         choice = int(input('Enter courier index: ').strip())
+#     except ValueError:
+#         return None
+#     if 0 <= choice < len(couriers):
+#         return couriers[choice]
+#     return None
+
+# def parse_index_list(raw_input):
+#     try:
+#         return [int(x.strip()) for x in raw_input.split(',') if x.strip()]
+#     except Exception:
+#         return []
+
+
+
+# def load_orders(couriers, products):
+#     return [normalize_order(order, couriers, products) for order in read_orders_csv()]
+
+# def save_orders(order_list):
+#     if not order_list:
+#         return
+#     try:
+#         with open('Orders.csv', 'w', newline='', encoding='utf-8') as file:
+#             writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
+#             writer.writeheader()
+#             for order in order_list:
+#                 writer.writerow({key: order.get(key, '') for key in FIELDNAMES})
+#     except Exception as error:
+#         print(f'Unable to save orders: {error}')

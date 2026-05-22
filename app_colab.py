@@ -3,8 +3,6 @@ import products
 import couriers
 
 
-#courier_list = couriers.load_couriers()
-
 def print_main_menu():
     print(" ------ Main Menu ------")
     print("|\t\t\t|")
@@ -45,8 +43,7 @@ while True:
         
     elif user_input == "3":
         orders.order_menu()
-        # print(orders.__file__)
-        # print(dir(orders))
+        
 
     else:
         print("Invalid input ")

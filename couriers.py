@@ -4,7 +4,7 @@ from db import get_connection
 def print_courier_menu():
     print("\n ----- Courier Menu -----")
     print("|\t\t\t|")
-    print("| 1. Print Courier list\t|")
+    print("| 1. Print Couriers\t|")
     print("| 2. Add Courier\t|")
     print("| 3. Update Courier\t|")
     print("| 4. Remove Courier\t|")
@@ -285,68 +285,71 @@ def courier_menu():
 ######################################
 # Legacy CSV functions - no longer used
 # Data is now stored in the SQL database
-def load_couriers():
-    """Load couriers from couriers.csv file"""
 
-    # Create empty list to store courier dictionaries
-    couriers = []
 
-    try:
-        # Open CSV file in read mode
-        with open('couriers.csv', 'r', newline='') as csvfile:
+
+# def load_couriers():
+#     """Load couriers from couriers.csv file"""
+
+#     # Create empty list to store courier dictionaries
+#     couriers = []
+
+#     try:
+#         # Open CSV file in read mode
+#         with open('couriers.csv', 'r', newline='') as csvfile:
             
-            # Read CSV rows as dictionaries
-            reader = csv.DictReader(csvfile)
+#             # Read CSV rows as dictionaries
+#             reader = csv.DictReader(csvfile)
 
-            # Loop through each row in the CSV file
-            for row in reader:
+#             # Loop through each row in the CSV file
+#             for row in reader:
 
-                # Create courier dictionary
-                courier = {
-                    'name': row['name'],
-                    'phone': row['phone']
-                }
+#                 # Create courier dictionary
+#                 courier = {
+#                     'name': row['name'],
+#                     'phone': row['phone']
+#                 }
 
-                # Add courier to list
-                couriers.append(courier)
+#                 # Add courier to list
+#                 couriers.append(courier)
 
-    # Use default data if file does not exist            
-    except FileNotFoundError:
-        print("Courier not found. Using default couriers.")
-        couriers = [
-            {"name": "John",
-             "phone": "071111111111"},
-            {"name": "Mark",
-             "phone": "072222222222"} 
-        ]
+#     # Use default data if file does not exist            
+#     except FileNotFoundError:
+#         print("Courier not found. Using default couriers.")
+#         couriers = [
+#             {"name": "John",
+#              "phone": "071111111111"},
+#             {"name": "Mark",
+#              "phone": "072222222222"} 
+#         ]
 
-    return couriers
-
-
+#     return couriers
 
 
-def save_couriers(couriers):
-    """Save couriers back to couriers.csv file"""
 
-    try:
-        # Open CSV file in write mode
-        with open('couriers.csv', 'w', newline='') as csvfile:
 
-            # Define CSV column names
-            fieldnames = ['name', 'phone']
+# def save_couriers(couriers):
+#     """Save couriers back to couriers.csv file"""
 
-            # Create CSV writer object
-            writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+#     try:
+#         # Open CSV file in write mode
+#         with open('couriers.csv', 'w', newline='') as csvfile:
 
-             # Write header row
-            writer.writeheader()
+#             # Define CSV column names
+#             fieldnames = ['name', 'phone']
 
-            # Write each courier dictionary as a row
-            for courier in couriers:
-                writer.writerow({'name': courier['name'],
-                                 'phone': courier['phone']})
+#             # Create CSV writer object
+#             writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
 
-    except Exception as e:
-        print(f"Error saving couriers: {e}")
+#              # Write header row
+#             writer.writeheader()
+
+#             # Write each courier dictionary as a row
+#             for courier in couriers:
+#                 writer.writerow({'name': courier['name'],
+#                                  'phone': courier['phone']})
+
+#     except Exception as e:
+#         print(f"Error saving couriers: {e}")
 
 #########################################
