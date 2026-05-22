@@ -192,7 +192,7 @@ def order_menu():
         print_order_menu()
         choice = input('Please select an option: ')
         if choice == '0':
-            save_orders()
+            #save_orders()
             break
         elif choice == '1':
              print_orders()
