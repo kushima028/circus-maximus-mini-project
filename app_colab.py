@@ -3,8 +3,6 @@ import products
 import couriers
 
 
-courier_list = couriers.load_couriers()
-
 def print_main_menu():
     print(" ------ Main Menu ------")
     print("|\t\t\t|")
@@ -15,25 +13,16 @@ def print_main_menu():
     print("|\t\t\t|")
     print("------------------------")
 
-
-order_list = [{
-    "Customer Name": "John",
-    "Customer Address":"Bradford",
-    "Customer Phone":"071111111",
-    "Order Status": "Pending"
-    }]
-
-
-
 while True:
     print_main_menu()
     user_input = input("Enter option: ")
 
     if user_input == "0":
-        saveconf = input("Do you want to save your changes y/n: ")
+        saveconf = input("Do you want to export your changes y/n: ")
         if saveconf == "y":
-            couriers.save_couriers(courier_list)
-            products.save_products(products_list)
+            products.export_products_csv()
+            couriers.export_courier_table_to_csv()
+            orders.export_orders_table_to_csv()
             print("Saving and Exiting app...")
             exit()
             break
@@ -54,8 +43,7 @@ while True:
         
     elif user_input == "3":
         orders.order_menu()
-        # print(orders.__file__)
-        # print(dir(orders))
+        
 
     else:
         print("Invalid input ")
